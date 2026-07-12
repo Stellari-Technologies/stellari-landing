@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router-dom'
 import { Trophy, Users, BarChart2, Bell } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -7,16 +6,15 @@ import placeholderImg from '../assets/placeholder.svg'
 import heroImg from '../assets/hero-illustration.svg'
 import codeNinjasImg from '../assets/CodeNinjasLogo.png'
 
-export default function LandingPage() {
-  const navigate = useNavigate()
+const APP_URL = import.meta.env.VITE_STELLARI_APP_URL
 
+export default function LandingPage() {
   return (
     <div className="landing">
       <Navbar />
 
       {/* HERO */}
       <section className="landing-hero">
-        {/* NEW WRAPPER CONTAINER */}
         <div className="landing-hero__content">
           <h1 className="landing-hero__headline">
             Where businesses<br />
@@ -27,16 +25,15 @@ export default function LandingPage() {
             track activities, recognize achievements, and keep them coming back.
           </p>
           <div className="landing-hero__actions">
-            <button className="ui-btn ui-btn-brand ui-btn-lg" onClick={() => navigate('/signup')}>
+            <button className="ui-btn ui-btn-brand ui-btn-lg" onClick={() => (window.location.href = `${APP_URL}/signup`)}>
               Get Started Free
             </button>
-            <button className="ui-btn ui-btn-ghost ui-btn-lg" onClick={() => navigate('/login')}>
+            <button className="ui-btn ui-btn-ghost ui-btn-lg" onClick={() => (window.location.href = `${APP_URL}/login`)}>
               Log in
             </button>
           </div>
         </div>
 
-        {/* HERO IMAGE (Now free to expand up to 1100px) */}
         <div className="landing-hero__img">
           <img src={heroImg} alt="Stellari platform preview" className="landing-hero__placeholder" />
         </div>
@@ -158,7 +155,7 @@ export default function LandingPage() {
           Join businesses already using Stellari to keep their participants
           engaged and coming back.
         </p>
-        <button className="ui-btn ui-btn-brand ui-btn-lg" onClick={() => navigate('/signup')}>
+        <button className="ui-btn ui-btn-brand ui-btn-lg" onClick={() => (window.location.href = `${APP_URL}/signup`)}>
           Start Today
         </button>
       </section>
